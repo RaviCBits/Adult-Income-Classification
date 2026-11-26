@@ -1,9 +1,11 @@
 # Adult Income Classification: 5 ML Models Compared
 
 ## 1. Problem Statement
-Predict whether a person earns **more than $50K per year** from census attributes (age, education, occupation, marital status, hours worked and so on). This is a **binary classification** problem. Five models (Logistic Regression, Decision Tree, K-Nearest Neighbors, Gaussian Naive Bayes and Random Forest) are trained on the same preprocessed data and compared using Accuracy, AUC, Precision, Recall, F1 and MCC. The positive class is `>50K`.
+Predict whether a person earns **more than $50K per year** from census attributes (age, education, occupation, marital status, hours worked and so on). This is a **binary classification** problem. 
+Summary:
+Five models (Logistic Regression, Decision Tree, K-Nearest Neighbors, Gaussian Naive Bayes and Random Forest) are trained on the same preprocessed data and compared using Accuracy, AUC, Precision, Recall, F1 and MCC. The positive class is `>50K`.
 
-## 2. Dataset Description  [1 mark]
+## 2. Dataset Description 
 - **Source:** UCI Machine Learning Repository, *Adult* (Census Income) dataset, https://archive.ics.uci.edu/dataset/2/adult (Becker & Kohavi, 1996).
 - **Why this dataset:** it meets the assignment conditions (at least 12 features, at least 1,000 instances) and contains the data problems that preprocessing is meant to solve: real missing values, duplicate rows, a mix of numeric and categorical features, and an imbalanced target.
 - **Size:** 48,842 rows and 15 columns (14 features and 1 target). After removing 52 duplicate rows, 48,790 rows remain.
@@ -14,7 +16,7 @@ Predict whether a person earns **more than $50K per year** from census attribute
 - **Missing values:** coded as `?` in `workclass` (2,799), `occupation` (2,809) and `native-country` (857). In total 3,620 rows (about 7.4%) have at least one missing value.
 - **Class distribution:** `<=50K` 37,109 (76.06%) and `>50K` 11,681 (23.94%) after de-duplication. The target is imbalanced, roughly 3 : 1 (see `outputs/class_and_missing.png`). A model that always predicts `<=50K` would already reach about 76% accuracy, so accuracy alone is not a good yardstick here.
 
-## 3. GitHub Repository Link  [2 marks]
+## 3. GitHub Repository Link 
 `https://github.com/RaviCBits/Adult-Income-Classification`
 
 ```
@@ -30,12 +32,12 @@ adult-income-classification/
 └── outputs/                         # results.csv + charts
 ```
 
-### How to run
+### To run
 ```bash
 pip install -r requirements.txt
 python model/classification_models.py        # or open and run model/classification_models.ipynb
 ```
-Running either file re-creates the saved models, `test_data.csv`, `outputs/results.csv` and the charts. It takes about 10 seconds.
+Running either file re-creates the saved models, `test_data.csv`, `outputs/results.csv` and the charts. 
 
 ## 4. Preprocessing
 | Step | What was done |
@@ -48,7 +50,7 @@ Running either file re-creates the saved models, `test_data.csv`, `outputs/resul
 | Split | 80:20 `train_test_split`, **stratified** on the target, `random_state=2025` (39,032 train / 9,758 test). |
 | Leakage control | Imputation, encoding and scaling live inside an sklearn `Pipeline`, so they are fitted on training data only and merely applied to the test data. |
 
-## 5. Models Used  [5 marks]
+## 5. Models Used
 Model configurations (all use `random_state=2025` where applicable):
 
 - **Logistic Regression:** `C=1.0`, `max_iter=2000`, standardized numeric inputs.
@@ -68,14 +70,14 @@ Metrics are computed on the 9,758-row test set. Precision, Recall and F1 are for
 | Naive Bayes | 0.7950 | 0.8260 | 0.6511 | 0.3099 | 0.4200 | 0.3460 |
 | Random Forest (Ensemble) | **0.8613** | **0.9097** | **0.7804** | 0.5856 | **0.6691** | **0.5933** |
 
-### Graphical representation  [2 marks]
+### Graphical representation  
 ![Class distribution and missing values](outputs/class_and_missing.png)
 
 ![Metrics comparison](outputs/metrics_comparison.png)
 
 ![Confusion matrices](outputs/confusion_matrices.png)
 
-### Observations  [3 marks]
+### Observations
 | ML Model Name | Observation about model performance |
 |---|---|
 | Logistic Regression | A strong, simple baseline: accuracy 0.846 and AUC 0.897, only slightly behind the tree models. It finds 59% of high earners with 72% precision. Its linear boundary cannot capture interactions such as education combined with hours worked. |
@@ -85,7 +87,5 @@ Metrics are computed on the 9,758-row test set. Precision, Recall and F1 are for
 | Random Forest (Ensemble) | **Best on accuracy (0.861), AUC (0.910), precision (0.780), F1 (0.669) and MCC (0.593).** Averaging 200 decorrelated trees reduces the variance of a single tree and captures non-linear interactions, with the fewest false positives (385). |
 | **Overall Winner for your dataset?** | **Random Forest (Ensemble).** It is best on accuracy (0.861), AUC (0.910), precision (0.780), F1 (0.669) and MCC (0.593), followed by Decision Tree and Logistic Regression. Because of the 76 : 24 imbalance, accuracy is flattering: every model misses roughly 39% or more of the `>50K` group (recall 0.31 to 0.61), so accuracy has to be read together with F1, MCC and AUC. Possible improvements are class weights or resampling (SMOTE), threshold tuning, and gradient boosting. |
 
-*Note: `sex` and `race` are in the dataset as provided and are used here only for the academic comparison of the algorithms.*
 
-## 6. Screenshot of Execution on BITS Virtual Lab  [2 marks]
-`<INSERT YOUR BITS VIRTUAL LAB SCREENSHOT HERE>`
+
